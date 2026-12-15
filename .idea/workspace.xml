@@ -5,9 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3d3ae3c0-cb1c-4b0b-9a8a-fb917dd5a269" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/AUTORES.md" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/AUTORES.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/config/ConexionBD.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/config/ConexionBD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/dao/ContratoMySQLDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/dao/ContratoMySQLDAO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/Contrato.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/Contrato.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoConstruccion.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoConstruccion.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoRecoleccion.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoRecoleccion.java" afterDir="false" />
@@ -41,6 +43,7 @@
     "Application.App.executor": "Run",
     "Application.PruebaConexion.executor": "Run",
     "Application.PruebaModelo.executor": "Run",
+    "Maven.aldea-contratos [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
@@ -51,6 +54,9 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -90,7 +96,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1797337905124</updated>
-      <workItem from="1797337906212" duration="1968000" />
+      <workItem from="1797337906212" duration="3335000" />
     </task>
     <servers />
   </component>

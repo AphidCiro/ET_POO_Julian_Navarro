@@ -2,6 +2,9 @@ package cl.duoc.aldea.dao;
 
 import cl.duoc.aldea.config.ConexionBD;
 import cl.duoc.aldea.model.Contrato;
+import cl.duoc.aldea.model.ContratoConstruccion;
+import cl.duoc.aldea.model.ContratoRecoleccion;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -40,20 +43,65 @@ public class ContratoMySQLDAO implements ContratoDAO {
     //   con 6 marcadores "?". Asigna cada "?" en orden y verifica que executeUpdate() devuelva 1.
     @Override
     public void guardar(Contrato contrato) {
-        throw new UnsupportedOperationException("MISIÓN 3 pendiente: ContratoMySQLDAO.guardar()");
+        try (Connection cn = ConexionBD.obtenerConexion();
+             PreparedStatement ps = cn.prepareStatement("INSERT INTO contratos (codigo, descripcion, tipo, unidades, recompensa_base, completado) VALUES (?, ?, ?, ?, ?, ?)"))
+        {
+             ps.setString(1, contrato.getCodigo());
+             ps.setString(2, contrato.getDescripcion());
+             ps.setString(3, contrato.getTipo());
+             ps.setInt(4,contrato.getUnidades());
+             ps.setInt(5,contrato.getRecompensaBase());
+             ps.setBoolean(6,contrato.isCompletado());
+
+
+             int filas = ps.executeUpdate();
+             if (filas != 1) {
+                 throw new PersistenciaException("Error al guardar contrato: " + contrato.getCodigo());
+             }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al guardar: " + e.getMessage(), e);
+        }
     }
 
     // ⛏ MISIÓN 3 · UPDATE que pone completado = TRUE para ese id, SOLO si estaba pendiente.
     //   Si afecta 0 filas → PersistenciaException("El contrato no existe o ya estaba completado.")
     @Override
     public void completar(int id) {
-        throw new UnsupportedOperationException("MISIÓN 3 pendiente: ContratoMySQLDAO.completar()");
+        try (Connection cn = ConexionBD.obtenerConexion();
+             PreparedStatement ps = cn.prepareStatement("UPDATE contratos SET completado = TRUE WHERE id = ? AND completado = FALSE"))
+        {
+            ps.setInt(1, id);
+
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("El contrato no existe o ya estaba completado");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al guardar: " + e.getMessage(), e);
+        }
     }
 
     // ⛏ MISIÓN 3 · Lee las 7 columnas de la fila actual y devuelve
     //   new ContratoRecoleccion(...) o new ContratoConstruccion(...) según la columna "tipo"
     //   (usa el constructor de 6 parámetros). Tipo desconocido → PersistenciaException.
     private Contrato crearDesdeFila(ResultSet rs) throws SQLException {
-        throw new UnsupportedOperationException("MISIÓN 3 pendiente: crearDesdeFila()");
+        int id = rs.getInt("id");
+        int unidades = rs.getInt("unidades");
+        int recompensa_base = rs.getInt("recompensa_base");
+
+        String codigo = rs.getString("codigo");
+        String descripcion = rs.getString("descripcion");
+        String tipo = rs.getString("tipo");
+
+        boolean completado = rs.getBoolean("completado");
+
+        if (tipo.equals(ContratoRecoleccion.TIPO)) {
+            return new ContratoRecoleccion(id,codigo,descripcion,unidades,recompensa_base,completado);
+        }else if (tipo.equals(ContratoConstruccion.TIPO)) {
+            return new ContratoConstruccion(id,codigo,descripcion,unidades,recompensa_base,completado);
+        }else {
+            throw new PersistenciaException("Tipo desconocido: " + tipo);
+        }
     }
 }
