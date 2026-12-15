@@ -40,12 +40,20 @@ public class ContratoRepository {
     // ⛏ MISIÓN 4 · Si existeCodigo(...) → IllegalArgumentException("Ya existe un contrato con el código <CÓDIGO>.")
     //   Si no: dao.guardar(contrato) y después cargar().
     public void registrar(Contrato contrato) {
-        throw new UnsupportedOperationException("MISIÓN 4 pendiente: ContratoRepository.registrar()");
+        if (existeCodigo(contrato.getCodigo())) {
+            throw new RuntimeException("ya existe un contrato con el codigo "+contrato.getCodigo());
+        }else{
+            dao.guardar(contrato);
+            cargar();
+        }
     }
 
     // ⛏ MISIÓN 4 · En este orden: contrato.marcarCompletado(); dao.completar(id); y SIEMPRE cargar() (en un finally).
     public void completar(Contrato contrato) {
-        throw new UnsupportedOperationException("MISIÓN 4 pendiente: ContratoRepository.completar()");
+        try {
+            contrato.marcarCompletado();
+            dao.completar(contrato.getId());
+        }finally {cargar();}
     }
 
     // Cuenta los contratos pendientes (ejemplo de ciclo + condicional).
@@ -72,6 +80,12 @@ public class ContratoRepository {
 
     // ⛏ MISIÓN 4 · Igual que totalEsmeraldasPorGanar(), pero sumando los COMPLETADOS.
     public int totalEsmeraldasGanadas() {
-        return 0; // PROVISIONAL
+        int total = 0;
+        for (Contrato c : contratos) {
+            if (c.isCompletado()) {
+                total += c.calcularRecompensa();
+            }
+        }
+        return total;
     }
 }
