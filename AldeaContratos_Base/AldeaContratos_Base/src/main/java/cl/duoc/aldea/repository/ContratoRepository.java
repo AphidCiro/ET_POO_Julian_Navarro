@@ -1,5 +1,6 @@
 package cl.duoc.aldea.repository;
 
+import cl.duoc.aldea.controller.AldeaController;
 import cl.duoc.aldea.dao.ContratoDAO;
 import cl.duoc.aldea.model.Contrato;
 import javafx.collections.FXCollections;
@@ -40,12 +41,12 @@ public class ContratoRepository {
     // ⛏ MISIÓN 4 · Si existeCodigo(...) → IllegalArgumentException("Ya existe un contrato con el código <CÓDIGO>.")
     //   Si no: dao.guardar(contrato) y después cargar().
     public void registrar(Contrato contrato) {
-        if (existeCodigo(contrato.getCodigo())) {
-            throw new RuntimeException("ya existe un contrato con el codigo "+contrato.getCodigo());
-        }else{
-            dao.guardar(contrato);
-            cargar();
-        }
+            if (existeCodigo(contrato.getCodigo())) {
+                throw new IllegalArgumentException("ya existe un contrato con el codigo " + contrato.getCodigo());
+            } else {
+                dao.guardar(contrato);
+                cargar();
+            }
     }
 
     // ⛏ MISIÓN 4 · En este orden: contrato.marcarCompletado(); dao.completar(id); y SIEMPRE cargar() (en un finally).

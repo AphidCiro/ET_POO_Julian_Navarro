@@ -116,9 +116,9 @@ public class AldeaController {
             limpiar();
             mostrarInfo("Contrato "+codigo.getText()+"registrado. al completar paga "+ nuevo.calcularRecompensa()+" esmeraldas.");
         }catch (NumberFormatException e) {
-            mostrarError(e.getMessage());
+            mostrarError("Unidades y recompensa base deben ser numeros");
         }catch (IllegalArgumentException e) {
-            mostrarError(e.getMessage());
+            mostrarError("Error: "+e.getMessage());
         }catch (PersistenciaException e) {
             mostrarError(e.getMessage());
         }
