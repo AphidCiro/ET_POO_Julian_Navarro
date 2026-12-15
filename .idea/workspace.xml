@@ -9,11 +9,13 @@
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/AUTORES.md" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/AUTORES.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/config/ConexionBD.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/config/ConexionBD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/controller/AldeaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/controller/AldeaController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/Contrato.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/Contrato.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoConstruccion.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoConstruccion.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoRecoleccion.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/model/ContratoRecoleccion.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/repository/ContratoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/cl/duoc/aldea/repository/ContratoRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/module-info.java" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/java/module-info.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/resources/cl/duoc/aldea/aldea-view.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/AldeaContratos_Base/AldeaContratos_Base/src/main/resources/cl/duoc/aldea/aldea-view.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,7 +98,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1797337905124</updated>
-      <workItem from="1797337906212" duration="3804000" />
+      <workItem from="1797337906212" duration="4910000" />
     </task>
     <servers />
   </component>

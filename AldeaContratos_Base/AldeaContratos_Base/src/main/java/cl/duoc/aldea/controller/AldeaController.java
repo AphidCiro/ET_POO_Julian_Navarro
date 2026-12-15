@@ -107,14 +107,32 @@ public class AldeaController {
         //   } catch (NumberFormatException e)   → "Unidades y recompensa base deben ser números enteros."
         //     catch (IllegalArgumentException e) → mostrarError(e.getMessage())
         //     catch (PersistenciaException e)    → mostrarError(e.getMessage())
-        mostrarInfo("MISIÓN 5 pendiente: registrar()");   // PROVISIONAL (bórrala)
+           // PROVISIONAL (bórrala)
+        try{
+            int u = Integer.parseInt(unidades.getText().trim());
+            int b = Integer.parseInt(recompensaBase.getText().trim());
+            Contrato nuevo = crearContrato(tipo.getValue(), codigo.getText(), descripcion.getText(), u, b);
+            repositorio.registrar(nuevo);
+            limpiar();
+            mostrarInfo("Contrato "+codigo.getText()+"registrado. al completar paga "+ nuevo.calcularRecompensa()+" esmeraldas.");
+        }catch (NumberFormatException e) {
+            mostrarError(e.getMessage());
+        }catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+        }catch (PersistenciaException e) {
+            mostrarError(e.getMessage());
+        }
         actualizarResumen();
     }
 
     // ⛏ MISIÓN 5 · Si el tipo es RECOLECCION devuelve un ContratoRecoleccion; si no, un ContratoConstruccion.
     //   Usa el constructor de 4 parámetros que hiciste en la Misión 2.
     private Contrato crearContrato(String tipoElegido, String cod, String desc, int u, int b) {
-        throw new UnsupportedOperationException("MISIÓN 5 pendiente: crearContrato()");
+       if (tipoElegido.equals(ContratoRecoleccion.TIPO)) {
+           return new ContratoRecoleccion(cod, desc, u, b);
+       }else{
+           return new ContratoConstruccion(cod,desc,u,b);
+       }
     }
 
     // ⛏ MISIÓN 5 · Botón "Completar contrato" (lo agregas al FXML).
@@ -124,7 +142,20 @@ public class AldeaController {
     //   Captura IllegalStateException y PersistenciaException. Al final: actualizarResumen().
     @FXML
     private void completar() {
-        mostrarInfo("MISIÓN 5 pendiente: completar()");   // PROVISIONAL (bórrala)
+        Contrato sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            mostrarError("Seleccione un contrato de la tabla.");
+        }else {
+            try{
+                repositorio.completar(sel);
+                mostrarExito("Contrato actualizado correctamente.");
+            }catch (IllegalStateException e) {
+                mostrarError(e.getMessage());
+            }catch (PersistenciaException e) {
+                mostrarError(e.getMessage());
+            }
+            actualizarResumen();
+        }
     }
 
     @FXML
